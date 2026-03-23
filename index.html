@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clear Wellness 360 - Product Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #fafbfc;
+      --bg-card: #ffffff;
+      --text-primary: #1a1a2e;
+      --text-secondary: #5a5a72;
+      --accent: #2d7ff9;
+      --accent-light: #e8f1ff;
+      --green: #10b981;
+      --green-light: #d1fae5;
+      --red: #ef4444;
+      --red-light: #fee2e2;
+      --amber: #f59e0b;
+      --amber-light: #fef3c7;
+      --border: #e5e7eb;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+    header { text-align: center; margin-bottom: 48px; }
+    h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+    .subtitle { color: var(--text-secondary); font-size: 16px; }
+    .stats { display: flex; justify-content: center; gap: 32px; margin-top: 24px; flex-wrap: wrap; }
+    .stat { background: var(--bg-card); padding: 16px 24px; border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .stat-value { font-size: 28px; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 13px; color: var(--text-secondary); }
+    .category { margin-bottom: 48px; }
+    .category-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--border); }
+    .category-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .category-title { font-size: 22px; font-weight: 600; }
+    .category-count { background: var(--accent-light); color: var(--accent); padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+    .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+    .product { background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; transition: all 0.2s ease; }
+    .product:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .product-header { padding: 20px 20px 0; }
+    .product-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; line-height: 1.4; }
+    .product-title a { color: inherit; text-decoration: none; }
+    .product-title a:hover { color: var(--accent); }
+    .product-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .price { font-size: 20px; font-weight: 700; color: var(--accent); }
+    .stock { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+    .stock.in-stock { background: var(--green-light); color: var(--green); }
+    .stock.out-of-stock { background: var(--red-light); color: var(--red); }
+    .product-body { padding: 16px 20px 20px; }
+    .product-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+    .product-footer { padding: 16px 20px; background: var(--bg-primary); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .mpn { font-size: 12px; color: var(--text-secondary); }
+    .view-btn { background: var(--accent); color: white; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; transition: background 0.2s; }
+    .view-btn:hover { background: #1a6de8; }
+    .internal-note { background: var(--amber-light); color: #92400e; padding: 8px 12px; border-radius: 8px; font-size: 12px; margin-bottom: 12px; }
+    .filter-bar { display: flex; gap: 12px; margin-bottom: 32px; flex-wrap: wrap; justify-content: center; }
+    .filter-btn { padding: 10px 20px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+    .filter-btn:hover, .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+    @media (max-width: 600px) {
+      .products { grid-template-columns: 1fr; }
+      .stats { gap: 16px; }
+      .stat { padding: 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Clear Wellness 360</h1>
+      <p class="subtitle">Product Catalog</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value">103</div>
+          <div class="stat-label">Total Products</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">35</div>
+          <div class="stat-label">In Stock</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">8</div>
+          <div class="stat-label">Product Lines</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- COLD SORE / LIP & SKIN HEALTH -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon" style="background: #fce7f3;">💋</div>
+        <h2 class="category-title">Lip & Skin Health (Cold Sore Support)</h2>
+        <span class="category-count">Core Product Line</span>
+      </div>
+      <div class="products">
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-lip-skin-health-cold-sore-defense" target="_blank">Lysine + Probiotic Supplement for Cold Sore Support - 1 Bottle</a></h3>
+            <div class="product-meta">
+              <span class="price">$39.99</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Daily supplement that supports lip and skin health from within, especially for recurring cold sore triggers. Combines L-Lysine (helps balance arginine levels), probiotics (support immune balance from the gut), and Vitamin C (supports immune function and skin health). Best for recurring cold sores, lip outbreaks, and supporting skin health from the inside.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CLS001</span>
+            <a href="https://clearwellness360.com/products/clear-lip-skin-health-cold-sore-defense" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-lip-skin-health-cold-sore-defense" target="_blank">Lysine + Probiotic Supplement - 3 Pack</a></h3>
+            <div class="product-meta">
+              <span class="price">$99.00</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">3-month supply of the cold sore support formula. Contains L-Lysine, probiotics, and Vitamin C. Designed for consistent daily use to support your body's natural response to common cold sore triggers. Non-GMO, manufactured in FDA-registered, cGMP-certified facility. 90-day satisfaction guarantee.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CLS003</span>
+            <a href="https://clearwellness360.com/products/clear-lip-skin-health-cold-sore-defense" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-lip-skin-health-cold-sore-defense" target="_blank">Lysine + Probiotic Supplement - 6 Pack</a></h3>
+            <div class="product-meta">
+              <span class="price">$189.00</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Best value 6-month supply. Supports lip and skin health from within. Helps with recurring cold sores, lip outbreaks or flare-ups. Use when you feel the first tingling signs around the lips or want daily support as part of your routine.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CLS006</span>
+            <a href="https://clearwellness360.com/products/clear-lip-skin-health-cold-sore-defense" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/immune-health" target="_blank">Immune Health - Original Formula</a></h3>
+            <div class="product-meta">
+              <span class="price">$39.99</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">The first daily probiotic cold sore solution. Powerful combination of probiotic + prebiotic strains including Lactobacillus Rhamnosus GG, Lactobacillus Acidophilus, FOS, L-Lysine and Vitamin C. 12 Billion CFUs. Promotes healthy, clear lips and skin. Shelf stable for 2 years, no refrigeration needed. Vegan-friendly, Non-GMO, Made in USA. 60 capsules.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CLS001-OG</span>
+            <a href="https://clearwellness360.com/products/immune-health" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/immune-health-single-bottle" target="_blank">Immune Health - Single Bottle</a></h3>
+            <div class="product-meta">
+              <span class="price">$29.99</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Entry-level pricing for the Immune Health formula. Same powerful combination of probiotics, prebiotics, L-Lysine and Vitamin C for cold sore prevention. Specially formulated to help alleviate lip issues and shorten outbreaks. Contains 60 capsules, daily dosage: 2 capsules.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CLS001-OG1</span>
+            <a href="https://clearwellness360.com/products/immune-health-single-bottle" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-lip-skin-health-2-pack" target="_blank">Clear Lip & Skin Health 2-Pack</a></h3>
+            <div class="product-meta">
+              <span class="price">$69.00</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Premium ProbioticsPLUS Blend. Helps reduce lip outbreaks. Blend of probiotics, prebiotics, and therapeutic nutrients. Balances and maintains healthy gut bacteria. Supports immune function and whole-body wellness. Tested for purity, potency and safety.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CLS002</span>
+            <a href="https://clearwellness360.com/products/clear-lip-skin-health-2-pack" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-daily-healing-gel" target="_blank">Clear Daily Healing Gel</a></h3>
+            <div class="product-meta">
+              <span class="price">$59.00</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">A refreshing daily gel that helps heal acne-prone skin, calms redness, and deeply moisturizes and smooths skin. Contains Aloe Vera, Vitamin E, Hyaluronic Acid, and Red Sea Algae Extract. Topical complement to the oral supplements.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: DHG001</span>
+            <a href="https://clearwellness360.com/products/clear-daily-healing-gel" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-lip-skin-health-clear-daily-healing-gel" target="_blank">Lip & Skin Health + Daily Healing Gel Bundle</a></h3>
+            <div class="product-meta">
+              <span class="price">$88.00</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Complete inside-out solution. Combines the oral probiotic supplement with the topical healing gel for comprehensive lip and skin support.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CLD002</span>
+            <a href="https://clearwellness360.com/products/clear-lip-skin-health-clear-daily-healing-gel" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRAIN & MOOD -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon" style="background: #e0e7ff;">🧠</div>
+        <h2 class="category-title">Brain & Mood</h2>
+        <span class="category-count">Mental Clarity & Focus</span>
+      </div>
+      <div class="products">
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-brain-fog-mood-probiotic" target="_blank">Clear Brain & Mood - 1 Bottle</a></h3>
+            <div class="product-meta">
+              <span class="price">$39.00</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Get your life back from the frustration of brain fog, lack of focus, and low mood. Combination of probiotics, Lion's Mane mushroom, and Ginkgo biloba to reduce brain fog, boost mental clarity, and lift moods. Two probiotic strains specifically selected to support brain clarity, memory, and functioning.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CBM001</span>
+            <a href="https://clearwellness360.com/products/clear-brain-fog-mood-probiotic" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-brain-fog-mood-probiotic" target="_blank">Clear Brain & Mood - 3 Pack</a></h3>
+            <div class="product-meta">
+              <span class="price">$99.00</span>
+              <span class="stock out-of-stock">Out of Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">3-month supply. Lion's Mane Mushroom has powerful neuroprotective and neuro-regenerative properties for improving brain health, memory, cognitive performance, and concentration. Ginkgo Biloba supports cardiovascular health, brain functioning, mood, and healthy energy levels.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CBM003</span>
+            <a href="https://clearwellness360.com/products/clear-brain-fog-mood-probiotic" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-brain-fog-mood-probiotic" target="_blank">Clear Brain & Mood - 6 Pack</a></h3>
+            <div class="product-meta">
+              <span class="price">$189.00</span>
+              <span class="stock out-of-stock">Out of Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Best value 6-month supply. The Lion's Mane also acts as a prebiotic, helping to ensure the successful colonization of the probiotics in the gut for the gut-brain connection.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CBM006</span>
+            <a href="https://clearwellness360.com/products/clear-brain-fog-mood-probiotic" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GUT & IMMUNITY -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon" style="background: #d1fae5;">🛡️</div>
+        <h2 class="category-title">Gut & Immunity</h2>
+        <span class="category-count">Digestive Health</span>
+      </div>
+      <div class="products">
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-gut-health-immunity-probiotic" target="_blank">Clear Gut & Immunity - 1 Bottle</a></h3>
+            <div class="product-meta">
+              <span class="price">$39.00</span>
+              <span class="stock out-of-stock">Out of Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Boost immunity and get your life back from frustrations of poor digestion, bowel irritations, and low energy. Combination of probiotics, Reishi Mushroom, and Slippery Elm to boost gut health and balance the microbiome. Two probiotic strains specifically selected to balance the gut microbiome and promote digestive health.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CGI001</span>
+            <a href="https://clearwellness360.com/products/clear-gut-health-immunity-probiotic" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-gut-health-immunity-probiotic" target="_blank">Clear Gut & Immunity - 3 Pack</a></h3>
+            <div class="product-meta">
+              <span class="price">$99.00</span>
+              <span class="stock out-of-stock">Out of Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Reishi Mushroom encourages overall health and vitality while supporting gastrointestinal, cardiovascular and immune system health. Provides effective prebiotic to help feed gut bacteria. Slippery Elm is a demulcent - a natural way to ease inflammation and soothe the digestive system.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CGI003</span>
+            <a href="https://clearwellness360.com/products/clear-gut-health-immunity-probiotic" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFLAMMATORY RESPONSE -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon" style="background: #fee2e2;">🔥</div>
+        <h2 class="category-title">Inflammatory Response</h2>
+        <span class="category-count">Joint & Inflammation Support</span>
+      </div>
+      <div class="products">
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-inflammatory-response-probiotic" target="_blank">Clear Inflammatory Response - 1 Bottle</a></h3>
+            <div class="product-meta">
+              <span class="price">$39.00</span>
+              <span class="stock out-of-stock">Out of Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">The long-term solution to anti-inflammatory band-aids. Provides two probiotic strains, turkey tail mushroom & ginger root to help calm inflammatory triggers. Combination helps boost inflammatory response, reduce joint pain and fatigue. Turkey Tail contains antioxidants for healthy immune system.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CIF001</span>
+            <a href="https://clearwellness360.com/products/clear-inflammatory-response-probiotic" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOINT SUPPORT -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon" style="background: #fef3c7;">🦴</div>
+        <h2 class="category-title">Joint Support</h2>
+        <span class="category-count">Mobility & Flexibility</span>
+      </div>
+      <div class="products">
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-maximum-joint-support" target="_blank">Clear Joint Support - 1 Bottle</a></h3>
+            <div class="product-meta">
+              <span class="price">$28.75</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Say goodbye to joint pain and stiffness, hello to flexibility & mobility. Goes beyond basic Chondroitin & Glucosamine by including Turmeric, Boswellia, Quercetin, and Methionine. These nutrients work together to reduce inflammation, soothe joint discomfort, and support faster recovery after activity.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CJS001</span>
+            <a href="https://clearwellness360.com/products/clear-maximum-joint-support" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-maximum-joint-support" target="_blank">Clear Joint Support - 3 Pack</a></h3>
+            <div class="product-meta">
+              <span class="price">$63.95</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Ultimate combination of 7 proven ingredients supports long-term bone health and promotes healthy cartilage growth. Optimizes joint mobility, flexibility, and function. Speeds recovery and reduces muscle fatigue and stiffness. Chondroitin helps cartilage retain water for elasticity.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CJS003</span>
+            <a href="https://clearwellness360.com/products/clear-maximum-joint-support" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-maximum-joint-support" target="_blank">Clear Joint Support - 6 Pack</a></h3>
+            <div class="product-meta">
+              <span class="price">$113.95</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Best value. Helps improve bone mineral density, bone strength, and bone microstructure. Protects against oxidative stress and cartilage degeneration. Ideal for active lifestyles and daily relief.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CJS006</span>
+            <a href="https://clearwellness360.com/products/clear-maximum-joint-support" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENOPAUSE SUPPORT -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon" style="background: #fce7f3;">🌸</div>
+        <h2 class="category-title">Menopause Support</h2>
+        <span class="category-count">Women's Health</span>
+      </div>
+      <div class="products">
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-ultimate-menopause-support" target="_blank">Clear Ultimate Menopause Support - 1 Bottle</a></h3>
+            <div class="product-meta">
+              <span class="price">$29.95</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Comprehensive Menopause Relief For A Balanced Life! Regain energy, focus, and confidence during peri-menopause, menopause and beyond. Combines pre & probiotics with Vitamin B6, Vitamin D, plus clinically studied natural herbs. Helps with hot flashes, night sweats, mood swings, digestion and fatigue.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CMS001</span>
+            <a href="https://clearwellness360.com/products/clear-ultimate-menopause-support" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-ultimate-menopause-support" target="_blank">Clear Ultimate Menopause Support - 3 Pack</a></h3>
+            <div class="product-meta">
+              <span class="price">$68.95</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Feel the Change in Just 14 Days – Start noticing fewer hot flashes, reduced night sweats, and smoother digestion within the first two weeks. Most women begin to reclaim balance, energy, and emotional well-being in 2–3 months. Easy-to-swallow capsules with no aftertaste or stomach discomfort.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CMS003</span>
+            <a href="https://clearwellness360.com/products/clear-ultimate-menopause-support" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-ultimate-menopause-support" target="_blank">Clear Ultimate Menopause Support - 6 Pack</a></h3>
+            <div class="product-meta">
+              <span class="price">$116.95</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Best value 6-month supply. The Ultimate Synergy Formula designed to help with hot flashes, night sweats, mood swings, digestion and fatigue, giving comprehensive relief and renewed confidence during every stage of menopause.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CMS006</span>
+            <a href="https://clearwellness360.com/products/clear-ultimate-menopause-support" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MUSHROOM & MAGNESIUM -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon" style="background: #dbeafe;">🍄</div>
+        <h2 class="category-title">Mushroom Gummies & Magnesium</h2>
+        <span class="category-count">New Products</span>
+      </div>
+      <div class="products">
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-brain-energy-mushroom-blend" target="_blank">Clear Mushroom Gummies for Focus & Energy - 1 Bottle</a></h3>
+            <div class="product-meta">
+              <span class="price">$25.99</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">10 precision-dosed adaptogenic mushroom extracts - Lion's Mane, Reishi, Cordyceps, Chaga, Turkey Tail, Shiitake, Maitake, White Button, Black Fungus, and Royal Sun. Verified 10:1 fruiting body concentrate equivalent to 2,500mg raw mushroom per serving. Zero mycelium, zero grain filler. Natural raspberry flavor, vegan pectin base.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CMC001</span>
+            <a href="https://clearwellness360.com/products/clear-brain-energy-mushroom-blend" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-brain-energy-mushroom-blend" target="_blank">Clear Mushroom Gummies - 3 Pack</a></h3>
+            <div class="product-meta">
+              <span class="price">$65.95</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Support cognitive performance, immune defense, and sustained energy. Third-party lab verified. 60 gummies per bottle, 30 servings (2 gummies per serving). Non-GMO, gluten-free, gelatin-free. 90-day satisfaction guarantee.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CMC003</span>
+            <a href="https://clearwellness360.com/products/clear-brain-energy-mushroom-blend" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-magnesium-glycinate" target="_blank">Clear Magnesium Glycinate - 1 Bottle</a></h3>
+            <div class="product-meta">
+              <span class="price">$25.99</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Complete Magnesium Formula with 160mg Magnesium Bisglycinate (most absorbable form), Vitamin D3 (5,000 IU), Vitamin K2 (MK-7), Vitamin E, and Aloe Vera. Supports calm, deep sleep, and recovery. Week 1: Fall asleep faster, reduced muscle tension. Weeks 2-3: Calmer during stress. Week 4+: Sustained energy, better mood.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CMA001</span>
+            <a href="https://clearwellness360.com/products/clear-magnesium-glycinate" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-magnesium-glycinate" target="_blank">Clear Magnesium Glycinate - 3 Pack</a></h3>
+            <div class="product-meta">
+              <span class="price">$65.95</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Magnesium is required for 300+ enzymatic reactions. 50% of Americans are deficient. Common signs: trouble sleeping, muscle cramps, irritability, low energy. Magnesium bisglycinate delivers up to 80% absorption vs 4-10% for oxide/carbonate forms. Zero laxative effect.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CMA003</span>
+            <a href="https://clearwellness360.com/products/clear-magnesium-glycinate" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KIDS -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon" style="background: #fef9c3;">👶</div>
+        <h2 class="category-title">Kids Probiotics</h2>
+        <span class="category-count">Children's Health</span>
+      </div>
+      <div class="products">
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-buddy-kids-probiotic-gummies" target="_blank">Clear Buddy Organic Kids Probiotic Gummies</a></h3>
+            <div class="product-meta">
+              <span class="price">$23.00</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Strong Gut, Strong Immune Defense. Powered by clinically studied DE111 probiotic (Bacillus Subtilis). Two published clinical studies with children aged 2-6 in daycare demonstrated effectiveness. 2.5 Billion CFU survives to lower digestive tract. Great-tasting strawberry flavor. Certified Organic, Plant-Based, Made in USA.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CKD001</span>
+            <a href="https://clearwellness360.com/products/clear-buddy-kids-probiotic-gummies" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PET -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon" style="background: #ecfdf5;">🐕</div>
+        <h2 class="category-title">Pet Health</h2>
+        <span class="category-count">Dog Joint Support</span>
+      </div>
+      <div class="products">
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-hip-and-joint-health-for-dogs" target="_blank">Clear Hip & Joint Health for Dogs - 1 Bottle</a></h3>
+            <div class="product-meta">
+              <span class="price">$27.00</span>
+              <span class="stock in-stock">In Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Keep your furry friend active and comfortable! Premium glucosamine chews formulated to ease stiffness and swelling, improve mobility, strengthen bones, and support cartilage health. Contains Glucosamine HCl, Chondroitin, MSM, Vitamin C, and Green-Lipped Mussel. Naturally duck-flavored, Non-GMO, Made in USA.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CHJ001</span>
+            <a href="https://clearwellness360.com/products/clear-hip-and-joint-health-for-dogs" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLEEP -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon" style="background: #ede9fe;">😴</div>
+        <h2 class="category-title">Sleep Support</h2>
+        <span class="category-count">Rest & Recovery</span>
+      </div>
+      <div class="products">
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/clear-sleep-deep-rejuvinating-rest" target="_blank">Clear Sleep - 1 Bottle</a></h3>
+            <div class="product-meta">
+              <span class="price">$29.00</span>
+              <span class="stock out-of-stock">Out of Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">2-in-1 adaptogenic formula with magnesium & holy basil. Relax, fall asleep, and stay asleep all night long with this safe, effective and gentle sleep aid that's non-habit forming. Reduces stress & anxiety. Promotes deep restorative sleep. Boosts recovery & energy production.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CSL001</span>
+            <a href="https://clearwellness360.com/products/clear-sleep-deep-rejuvinating-rest" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUNDLES -->
+    <div class="category">
+      <div class="category-header">
+        <div class="category-icon" style="background: #f0fdf4;">📦</div>
+        <h2 class="category-title">Bundles</h2>
+        <span class="category-count">Value Packs</span>
+      </div>
+      <div class="products">
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/lip-skin-gut-immunity-health-bundle" target="_blank">Lip & Skin Health + Gut & Immunity Bundle</a></h3>
+            <div class="product-meta">
+              <span class="price">$69.00</span>
+              <span class="stock out-of-stock">Out of Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Combines Clear Lip & Skin Health with Clear Gut & Immunity for comprehensive inside-out wellness support.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CLG002</span>
+            <a href="https://clearwellness360.com/products/lip-skin-gut-immunity-health-bundle" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/gut-brain-axis-probiotic-plus-bundle" target="_blank">Brain & Mood + Gut & Immunity Bundle</a></h3>
+            <div class="product-meta">
+              <span class="price">$69.00</span>
+              <span class="stock out-of-stock">Out of Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Gut-brain axis support. Combines Clear Brain & Mood with Clear Gut & Immunity for cognitive and digestive health.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CBG002</span>
+            <a href="https://clearwellness360.com/products/gut-brain-axis-probiotic-plus-bundle" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/family-probiotic-digestive-immune-health-bundle" target="_blank">Clear Family Digestive & Immunity Bundle</a></h3>
+            <div class="product-meta">
+              <span class="price">$83.00</span>
+              <span class="stock out-of-stock">Out of Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Family wellness pack for digestive and immune health support for the whole household.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: FDI003</span>
+            <a href="https://clearwellness360.com/products/family-probiotic-digestive-immune-health-bundle" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+
+        <div class="product">
+          <div class="product-header">
+            <h3 class="product-title"><a href="https://clearwellness360.com/products/gut-immunity-inflammatory-health-bundle" target="_blank">Inflammatory Response + Gut & Immunity Bundle</a></h3>
+            <div class="product-meta">
+              <span class="price">$69.00</span>
+              <span class="stock out-of-stock">Out of Stock</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <p class="product-desc">Immunity Super Pack combining inflammatory response support with gut health for comprehensive immune system support.</p>
+          </div>
+          <div class="product-footer">
+            <span class="mpn">MPN: CIG002</span>
+            <a href="https://clearwellness360.com/products/gut-immunity-inflammatory-health-bundle" target="_blank" class="view-btn">View Product</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
